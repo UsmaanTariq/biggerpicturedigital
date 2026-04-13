@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Simple, transparent pricing for Sheffield restaurants, takeaways, and accommodation brands. Monthly rolling agreements, no setup fees, no long-term lock-in.",
 };
 
+const eyebrow = "block mb-3 uppercase tracking-[0.13em] text-[0.72rem] font-bold text-brand";
+
 const plans = [
   {
     name: "Starter",
@@ -83,18 +85,19 @@ const faqs = [
 
 export default function Pricing() {
   return (
-    <div className="site-shell site-shell-modern">
-      <main className="modern-main">
+    <div className="min-h-screen site-bg">
+      <main className="pt-6">
 
-        <section className="page-hero">
+        {/* Page hero */}
+        <section className="pt-[68px] pb-10">
           <div className="container">
-            <p className="eyebrow">Transparent pricing</p>
+            <p className={eyebrow}>Transparent pricing</p>
             <h1>
               Simple plans,
               <br />
-              <span className="h1-accent">no surprises.</span>
+              <span className="text-accent">no surprises.</span>
             </h1>
-            <p className="lead">
+            <p className="mt-5 text-muted max-w-[56ch] leading-[1.75]">
               Monthly rolling agreements. No setup fees. No lock-in. You stay
               because the results keep improving — not because a contract forces
               you to.
@@ -102,23 +105,37 @@ export default function Pricing() {
           </div>
         </section>
 
-        <section className="section">
+        {/* Pricing cards */}
+        <section className="py-16 sm:py-[86px]">
           <div className="container">
-            <div className="pricing-grid">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start max-w-[480px] sm:max-w-none mx-auto">
               {plans.map((plan) => (
                 <article
                   key={plan.name}
-                  className={`pricing-card${plan.highlight ? " pricing-card-highlight" : ""}`}
+                  className={`border rounded-[22px] p-[30px] bg-white flex flex-col gap-5 transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-1 ${
+                    plan.highlight
+                      ? "border-brand shadow-[0_0_0_1px_#4338ca,0_22px_48px_rgba(15,23,42,0.14)] [background:linear-gradient(180deg,rgba(67,56,202,0.04)_0%,#ffffff_50%)]"
+                      : "border-[#e4e9f5] shadow-[0_10px_28px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_48px_rgba(15,23,42,0.14)]"
+                  }`}
                 >
-                  <p className="pricing-name">{plan.name}</p>
-                  <div className="pricing-price">
-                    <span className="pricing-amount">{plan.price}</span>
-                    <span className="pricing-per">{plan.per}</span>
+                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-brand">
+                    {plan.name}
+                  </p>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-[2.6rem] font-extrabold tracking-[-0.04em] text-ink leading-none">
+                      {plan.price}
+                    </span>
+                    <span className="text-[0.9rem] text-muted">{plan.per}</span>
                   </div>
-                  <p className="pricing-summary">{plan.summary}</p>
-                  <ul className="pricing-features">
+                  <p className="text-[0.9rem] text-muted leading-[1.65]">{plan.summary}</p>
+                  <ul className="p-0 list-none flex flex-col gap-2.5 flex-1">
                     {plan.features.map((f) => (
-                      <li key={f}>{f}</li>
+                      <li key={f} className="flex items-start gap-2.5 text-[0.88rem] text-ink leading-[1.5]">
+                        <span className="shrink-0 w-[18px] h-[18px] rounded-full bg-brand/10 text-brand text-[0.62rem] font-black flex items-center justify-center mt-[1px]">
+                          ✓
+                        </span>
+                        {f}
+                      </li>
                     ))}
                   </ul>
                   <Link
@@ -133,46 +150,58 @@ export default function Pricing() {
           </div>
         </section>
 
-        <section className="section section-alt">
-          <div className="container faq-container">
+        {/* FAQ */}
+        <section className="py-16 sm:py-[86px] section-alt">
+          <div className="container grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-9 items-start">
             <div>
-              <p className="eyebrow">Pricing FAQs</p>
+              <p className={eyebrow}>Pricing FAQs</p>
               <h2>Questions about cost</h2>
-              <p className="section-copy">
+              <p className="text-muted leading-[1.75] max-w-[67ch]">
                 Everything you need to know before committing to anything.
               </p>
             </div>
-            <div className="faq-list">
+            <div className="flex flex-col gap-3">
               {faqs.map((faq) => (
-                <article key={faq.q} className="faq-item">
-                  <h3>{faq.q}</h3>
-                  <p>{faq.a}</p>
+                <article
+                  key={faq.q}
+                  className="border border-[#e4e9f5] rounded-[14px] bg-white p-5 shadow-[0_10px_28px_rgba(15,23,42,0.08)] transition-[border-color] duration-200 hover:border-[rgba(67,56,202,0.24)]"
+                >
+                  <h3 className="mb-2">{faq.q}</h3>
+                  <p className="text-muted text-[0.9rem] leading-[1.7]">{faq.a}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section cta">
-          <div className="container cta-box-simple">
-            <p className="eyebrow eyebrow-light">Still not sure?</p>
-            <h2>Not sure which plan fits your venue?</h2>
-            <p>
-              Book a free 30-minute call and we will map the right setup for your
-              venue size, goals, and budget. No sales pitch.
-            </p>
-            <Link href="/#contact" className="btn btn-white">
-              Book a Free Call
-            </Link>
+        {/* CTA */}
+        <section className="py-16 sm:py-[86px]">
+          <div className="container">
+            <div
+              className="rounded-3xl px-10 py-16 text-center shadow-[0_22px_48px_rgba(15,23,42,0.14)]"
+              style={{ background: "linear-gradient(145deg, #111827 0%, #151a2e 100%)" }}
+            >
+              <p className="inline-flex items-center justify-center mb-3.5 px-3 py-1.5 rounded-full bg-white/10 uppercase tracking-[0.13em] text-[0.72rem] font-bold text-white/70">
+                Still not sure?
+              </p>
+              <h2 className="text-white mx-auto max-w-[22ch]">
+                Not sure which plan fits your venue?
+              </h2>
+              <p className="mx-auto mb-6 max-w-[52ch] text-[#b4bfd8] leading-[1.75]">
+                Book a free 30-minute call and we will map the right setup for your
+                venue size, goals, and budget. No sales pitch.
+              </p>
+              <Link href="/#contact" className="btn btn-white">
+                Book a Free Call
+              </Link>
+            </div>
           </div>
         </section>
 
-        <footer className="site-footer">
-          <div className="container footer-inner">
-            <span className="brand">Bigger Picture Digital</span>
-            <span className="footer-copy">
-              Sheffield, UK · Content strategy and analytics
-            </span>
+        <footer className="border-t border-[#e4e9f5] py-7">
+          <div className="container flex items-center justify-between gap-3.5 flex-wrap">
+            <span className="font-bold text-[0.92rem]">Bigger Picture Digital</span>
+            <span className="text-muted text-[0.82rem]">Sheffield, UK · Content strategy and analytics</span>
           </div>
         </footer>
       </main>
