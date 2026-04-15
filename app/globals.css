@@ -34,30 +34,33 @@ body {
 }
 
 /* ─── Global heading scale ─── */
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4.8vw, 3.85rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-}
+/* Placed in @layer base so Tailwind utilities can override (e.g. mx-auto, text-white) */
+@layer base {
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.8vw, 3.85rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
 
-h2 {
-  margin: 0 0 14px;
-  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  font-weight: 760;
-}
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    font-weight: 760;
+  }
 
-h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0;
-}
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+  }
 
-p {
-  margin: 0;
+  p {
+    margin: 0;
+  }
 }
 
 /* ─── Layout ─── */
